@@ -16,6 +16,7 @@ typedef struct
 	uint16_t transparency_color;
 
 	short alpha;
+	int loopsize;
 	short freeable;
 
 	uint16_t *dataBuffer;

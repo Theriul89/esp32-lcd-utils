@@ -32,6 +32,7 @@ void framebuffer_setRect(
 		int y_start,
 		int x_end,
 		int y_end,
+		int loopsize,
 		uint16_t *buffer);
 
 void framebuffer_setRect_alpha(
@@ -40,6 +41,7 @@ void framebuffer_setRect_alpha(
 		int y_start,
 		int x_end,
 		int y_end,
+		int loopsize,
 		uint16_t *buffer,
 		uint16_t transparent_color);
 

@@ -42,6 +42,7 @@ void framebuffer_setRect(
 		int y_start,
 		int x_end,
 		int y_end,
+		int loopsize,
 		uint16_t *buffer)
 {
 	int width = x_end - x_start;
@@ -56,7 +57,7 @@ void framebuffer_setRect(
 
 			int arrOffset = (y - y_start) * width + (x - x_start);
 
-			fb->data[y * fb->width + x] = buffer[arrOffset];
+			fb->data[y * fb->width + x] = buffer[arrOffset % loopsize];
 		}
 	}
 }
@@ -67,6 +68,7 @@ void framebuffer_setRect_alpha(
 		int y_start,
 		int x_end,
 		int y_end,
+		int loopsize,
 		uint16_t *buffer,
 		uint16_t transparent_color)
 {
@@ -86,7 +88,7 @@ void framebuffer_setRect_alpha(
 			if (buffer[arrOffset] == transparent_color)
 				continue;
 
-			fb->data[y * fb->width + x] = buffer[arrOffset];
+			fb->data[y * fb->width + x] = buffer[arrOffset % loopsize];
 		}
 	}
 }

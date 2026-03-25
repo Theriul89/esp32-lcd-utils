@@ -8,6 +8,7 @@ void vfx_init(vfx_t *vfx, int x_offset, int y_offset, int width, int height, uin
 	vfx->y_offset = y_offset;
 	vfx->width = width;
 	vfx->height = height;
+	vfx->loopsize = width * height;
 	vfx->alpha = false;
 	vfx->transparency_color = 0x0000;
 	vfx->freeable = false;
@@ -20,6 +21,7 @@ void vfx_init_alpha(vfx_t *vfx, int x_offset, int y_offset, int width, int heigh
 	vfx->y_offset = y_offset;
 	vfx->width = width;
 	vfx->height = height;
+	vfx->loopsize = width * height;
 	vfx->alpha = true;
 	vfx->transparency_color = transparency_color;
 	vfx->freeable = false;
@@ -57,6 +59,7 @@ void vfx_draw_with_offset(framebuffer_t *fb, vfx_t *vfx, int x_offset, int y_off
 				vfx->y_offset + y_offset,
 				vfx->x_offset + vfx->width + x_offset,
 				vfx->y_offset + vfx->height + y_offset,
+				vfx->loopsize,
 				vfx->dataBuffer,
 				vfx->transparency_color);
 	}
@@ -68,6 +71,7 @@ void vfx_draw_with_offset(framebuffer_t *fb, vfx_t *vfx, int x_offset, int y_off
 				vfx->y_offset + y_offset,
 				vfx->x_offset + vfx->width + x_offset,
 				vfx->y_offset + vfx->height + y_offset,
+				vfx->loopsize,
 				vfx->dataBuffer);
 	}
 }

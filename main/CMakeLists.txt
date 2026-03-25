@@ -5,5 +5,5 @@ idf_component_register(
 	REQUIRES framebuffer_utils
 	REQUIRES vfxControllers
 	# EMBED_FILES "test.area"
-	EMBED_FILES "vs.logo" "alli.bin"
+	EMBED_FILES "vs.logo"
 )
