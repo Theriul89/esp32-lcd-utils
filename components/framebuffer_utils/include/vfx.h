@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 #include <stddef.h>
-#include "frameBuffer.h"
+#include <framebuffer.h>
 
 typedef struct
 {
